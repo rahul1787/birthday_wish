@@ -1,0 +1,25 @@
+/* PIN unlock background: twinkling stars only. All rules are scoped to .ut. */
+.ut { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.ut-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ut-svg * { transform-box: fill-box; transform-origin: center; }
+
+/* Sparkle twinkle (each with its own timing) */
+.ut-tstar { animation: ut-tw var(--d) ease-in-out var(--dl) infinite alternate; }
+.ut-tstar { filter: drop-shadow(0 0 3px #fff8); }
+@keyframes ut-tw { from { opacity: var(--lo); transform: scale(.7); } to { opacity: 1; transform: scale(1.15); } }
+
+/* Background stars (fixed positions, only brightness / glow change) */
+.ut-star { position: absolute; border-radius: 50%; background: #fff; opacity: var(--lo); animation: ut-star var(--d) ease-in-out var(--dl) infinite alternate; }
+.ut-tiny { box-shadow: 0 0 2px #ffffffaa; }
+.ut-glow { box-shadow: 0 0 4px 1px #fff, 0 0 12px 3px #ffffff77; }
+.ut-spark { border-radius: 0; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); filter: drop-shadow(0 0 4px #ffffffcc); }
+.ut-gold { background: #f3d08a; }
+.ut-gold.ut-tiny { box-shadow: 0 0 3px #f3d08acc; }
+.ut-gold.ut-glow { box-shadow: 0 0 4px 1px #f3d08a, 0 0 12px 3px #e7c98a77; }
+.ut-gold.ut-spark { filter: drop-shadow(0 0 4px #f0c870cc); }
+@keyframes ut-star { from { opacity: var(--lo); } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ut *, .ut-star { animation: none !important; }
+  .ut-star, .ut-tstar { opacity: .75; }
+}
